@@ -39,6 +39,7 @@ builder.Services.AddHealthChecks();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IBlobStorageService, BlobStorageService>();
+builder.Services.AddScoped<IBillingService, BillingService>();
 
 builder.Services
     .AddOptions<EprCalculatorApiSettings>()
@@ -52,6 +53,7 @@ builder.Services.AddSingleton<TokenCredential>(
         : new ManagedIdentityCredential(ManagedIdentityId.SystemAssigned));
 
 builder.Services.AddTransient<EprCalculatorApiAuthHandler>();
+builder.Services.AddHttpContextAccessor();
 
 builder.Services
     .AddHttpClient<IEprCalculatorApiClient, EprCalculatorApiHttpClient>()
