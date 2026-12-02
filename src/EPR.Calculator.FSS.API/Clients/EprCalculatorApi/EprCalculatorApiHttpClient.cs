@@ -8,7 +8,7 @@ namespace EPR.Calculator.FSS.API.Clients.EprCalculatorApi;
 public interface IEprCalculatorApiClient
 {
     /// <summary>
-    /// Streams the billing CSV file for the given calculator run from the EPR Calculator API. (In future, should be amended to download json endpoint)
+    /// Streams the billing JSON file for the given calculator run from the EPR Calculator API. 
     /// </summary>
     /// <param name="runId">The calculator run ID to download the billing file for.</param>
     /// <param name="cancellationToken">The cancellation token for the request.</param>
@@ -25,7 +25,7 @@ public class EprCalculatorApiHttpClient(
     public async Task<FileStreamResult> DownloadBillingFile(int runId, CancellationToken cancellationToken)
     {
         var response = await httpClient.GetAsync(
-            $"{eprCalculatorApiSettings.Value.BaseUrl.TrimEnd('/')}/v1/downloadBillingFile/{runId}",
+            $"{eprCalculatorApiSettings.Value.BaseUrl.TrimEnd('/')}/v1/downloadBillingJson/{runId}",
             HttpCompletionOption.ResponseHeadersRead,
             cancellationToken);
 
@@ -42,7 +42,7 @@ public class EprCalculatorApiHttpClient(
         var contentType = response.Content.Headers.ContentType?.ToString() ?? "application/octet-stream";
         var fileName = response.Content.Headers.ContentDisposition?.FileNameStar
             ?? response.Content.Headers.ContentDisposition?.FileName
-            ?? $"billing-{runId}.csv";
+            ?? $"billing-{runId}.json";
 
         return new FileStreamResult(new HttpResponseContentStream(response, contentStream), contentType)
         {

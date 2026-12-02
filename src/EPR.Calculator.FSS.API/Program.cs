@@ -39,6 +39,7 @@ builder.Services.AddHealthChecks();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IBlobStorageService, BlobStorageService>();
+builder.Services.AddScoped<IBillingService, BillingService>();
 
 builder.Services
     .AddOptions<EprCalculatorApiSettings>()

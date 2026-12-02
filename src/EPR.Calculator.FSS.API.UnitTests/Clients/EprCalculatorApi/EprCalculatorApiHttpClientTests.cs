@@ -50,7 +50,7 @@ public class EprCalculatorApiHttpClientTests
         Assert.IsNotNull(handler.LastRequest);
         Assert.AreEqual(HttpMethod.Get, handler.LastRequest.Method);
         Assert.AreEqual(
-            new Uri($"https://calculator-api.test/v1/downloadBillingFile/{runId}"),
+            new Uri($"https://calculator-api.test/v1/downloadBillingJson/{runId}"),
             handler.LastRequest.RequestUri);
     }
 
@@ -100,7 +100,7 @@ public class EprCalculatorApiHttpClientTests
         var result = await client.DownloadBillingFile(runId, CancellationToken.None);
 
         // Assert
-        Assert.AreEqual($"billing-{runId}.csv", result.FileDownloadName);
+        Assert.AreEqual($"billing-{runId}.json", result.FileDownloadName);
     }
 
     [TestMethod]
